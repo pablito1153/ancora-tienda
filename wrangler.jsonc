@@ -1,0 +1,25 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "ancoravivero-demo-trioni",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-11-27",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	// Las variables (DATABASE_URL, NEON_AUTH_*, ADMIN_EMAILS) se cargan en el dashboard: no pisarlas en cada deploy.
+	"keep_vars": true,
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// Self-reference de OpenNext: tiene que coincidir con "name".
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "ancoravivero-demo-trioni"
+		}
+	],
+	"images": {
+		// Optimización de next/image con Cloudflare Images
+		"binding": "IMAGES"
+	},
+	"observability": { "enabled": true }
+}
